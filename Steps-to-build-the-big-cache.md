@@ -269,4 +269,5 @@ Check that number of triples, etc seems right.
 
 ## Do the manual inferencing:
 (if owl-rl or rdfsplus inferencing was not turned on in the def file)
-```
+
+https://github.com/CSIRO-enviro-informatics/loci-cache-scripts/wiki/Manual-Inferencing

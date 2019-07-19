@@ -27,9 +27,6 @@ PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 INSERT { GRAPH <http://linked.data.gov.au/dataset/cache_inference> {
     ?y geo:sfWithin ?x .
 } }
-#CONSTRUCT { 
-#   ?y geo:sfWithin ?x .
-#}
 WHERE {
    ?x geo:sfContains ?y .
    FILTER NOT EXISTS { ?y geo:sfWithin ?x }

@@ -261,3 +261,12 @@ Eg, on a VM with 16GB ram, tell Java to use 10GB for GraphDB:
 ```
 /home/ubuntu/graphdb-free-8.10.1/bin/graphdb -Xms10g -Xmx10g
 ```
+
+## Open the website:
+Go to http://localhost:7200/
+
+Check that number of triples, etc seems right.
+
+## Do the manual inferencing:
+(if owl-rl or rdfsplus inferencing was not turned on in the def file)
+```

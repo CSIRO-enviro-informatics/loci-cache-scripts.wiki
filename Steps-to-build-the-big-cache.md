@@ -4,6 +4,7 @@ Some variables used:
 ```
 $EDITOR = Your favourite commandline text editor, vim, nano, micro, etc.
 $INSTANCEDATA = Location where your harvested & compressed instance data will eventually be stored, eg: /mnt/data/instances
+$GRAPHDBSOURCE = Location where all the source files are pulled from when building the graph.
 ``` 
 
 ## Run instance harvesters:
@@ -135,13 +136,16 @@ mv ./gnaf_current_instances.nt.gz $INSTANCEDATA/gnaf_current_instances.nt.gz
 
 ## TODO: Finish instructions:
 
+### Move instances:
+`cp` or `ln -s` all of the instance .nt.gz files from `$INSTANCEDATA/` to `$GRAPHDBSOURCE/`
+
 ### Download linksets, 
 eg:
 ```
 wget https://loci-assets.s3-ap-southeast-2.amazonaws.com/linksets/ls_mb16cc.ttl
 ... and others
 ```
-Move all linksets into `$INSTANCEDATA/`
+Move all linksets into `$GRAPHDBSOURCE/`
 
 ### Download ontologies,
 eg:
@@ -152,7 +156,7 @@ wget http://linked.data.gov.au/def/asgs.ttl
 
 ... and others (void, prov, geosparql, geofabric, hyfeatures, gnaf)
 ```
-Move all ontologies into `$INSTANCEDATA/`
+Move all ontologies into `$GRAPHDBSOURCE/`
 
 ### Download reg views:
 eg:
@@ -161,7 +165,7 @@ wget http://linked.data.gov.au/dataset/asgs2016/reg/?_view=reg&_format=text/turt
 wget http://linked.data.gov.au/dataset/geofabric/?_view=reg&_format=text/turtle -O geofabric.reg.ttl
 ... and others (asgs2011, gnaf-current, gnaf-2016-05)
 ```
-Move all reg views into `$INSTANCEDATA/`
+Move all reg views into `$GRAPHDBSOURCE/`
 
 ## Set up graphdb:
 Download the latest graphdb-standalone-bin zip, this actually requires entering email information, not sure if that can be automated.
@@ -205,9 +209,7 @@ Save as def.ttl
 
 Modify `./graphdb-free-8.10.1/conf/graphdb.properties`.
 
-Change graphdb.home.data to same locaton as $INSTANCEDATA
-
-Put graphdb.home.logs and graphdb.home.work in a suitable high speed high-availability persistent volume.
+Put graphdb.home.data, graphdb.home.logs and graphdb.home.work in a suitable high speed high-availability persistent volume.
 
 Leave other options like graphdb.home and graphdb.home.conf as default.
 
@@ -231,4 +233,31 @@ graphdb.home.logs = /mnt/graphdb/logs
 # The default is ${graphdb.home}/work.
 #
 graphdb.home.work = /mnt/graphdb/work
+```
+create the work dir as configured above, and enter it:
+```
+mkdir -p /mnt/graphdb/work
+cd /mnt/graphdb/work
+```
+
+
+## Run the graph build!
+Ensure there is a Java Runtime environment installed on the machine. If you install the GraphDB Debian package, it puts its own Java Runtime in /opt/GraphDBFree/runtime. Ensure JAVA_HOME is set to whichever you want to use.
+```
+cd /mnt/graphdb/work
+JAVA_HOME=/opt/GraphDBFree/runtime /home/ubuntu/graphdb-free-8.10.1/bin/loadrdf -f -m parallel -c /path/to/def.ttl ../asgs2016.tar.gz $GRAPHDBSOURCE
+```
+
+This will take 2-3 hours.
+
+After its done, run it with:
+```
+cd /mnt/graphdb/work
+JAVA_HOME=/opt/GraphDBFree/runtime /home/ubuntu/graphdb-free-8.10.1/bin/graphdb
+```
+Tune ram usage with java parameters:
+
+Eg, on a VM with 16GB ram, tell Java to use 10GB for GraphDB:
+```
+/home/ubuntu/graphdb-free-8.10.1/bin/graphdb -Xms10g -Xmx10g
 ```

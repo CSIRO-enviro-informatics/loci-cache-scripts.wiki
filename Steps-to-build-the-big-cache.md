@@ -41,8 +41,11 @@ mv ./asgs_2016_instances.nt.gz $INSTANCEDATA/asgs_2016_instances.nt.gz
 
 #### ASGS-2011
 Same as ASGS-2016 but with a different config file
+> Shane: Not sure this has actually been done before. The ASGS11 is in another branch, not mentioned below, and I am pretty sure that branch hasn't been merged for a while, so it probably doesn't even have the new_graph script in it. So while conceptually it is the same, it is out of date, so just watch out if you try it.
+
 ```
 git clone https://github.com/CSIRO-enviro-informatics/asgs-dataset.git asgs-2011
+> change branch to asgs2011
 cd asgs-2011
 python3 -m virtualenv -p python3 ./venv
 source ./venv/bin/activate

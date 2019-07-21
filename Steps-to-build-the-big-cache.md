@@ -172,6 +172,7 @@ Move all reg views into `$GRAPHDBSOURCE/`
 
 ## Set up graphdb:
 Download the latest graphdb-standalone-bin zip, this actually requires entering email information, not sure if that can be automated.
+> Shane: it is annoying you need an email, but after getting it once, we can just put it somewhere stable, say an s3 bucket, and wget it for our scripts from there.
 
 ```
 unzip ./graphdb-free-8.10.1.zip

@@ -11,7 +11,7 @@ INSERT { GRAPH <http://linked.data.gov.au/dataset/cache_inference> {
 } }
 WHERE {
    ?x geo:sfWithin ?y .
-   FILTER NOT EXISTS { ?y geo:sfContains ?x }
+   FILTER NOT EXISTS { ?y geo:sfContains ?x } # not actually needed - duplicates aren't instantiated in a triple store
    FILTER NOT EXISTS { ?y geo:sfEquals ?x }
    FILTER NOT EXISTS { ?y owl:sameAs ?x }
    FILTER ( !sameTerm(?y, ?x) )
@@ -29,7 +29,7 @@ INSERT { GRAPH <http://linked.data.gov.au/dataset/cache_inference> {
 } }
 WHERE {
    ?x geo:sfContains ?y .
-   FILTER NOT EXISTS { ?y geo:sfWithin ?x }
+   FILTER NOT EXISTS { ?y geo:sfWithin ?x } # can be omitted
    FILTER NOT EXISTS { ?y geo:sfEquals ?x }
    FILTER NOT EXISTS { ?y owl:sameAs ?x }
    FILTER ( !sameTerm(?y, ?x) )

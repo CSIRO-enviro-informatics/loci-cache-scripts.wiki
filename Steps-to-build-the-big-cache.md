@@ -1,5 +1,9 @@
-# Steps to build the big cache:
+# !!! Out of date
+This page describes the process of building the cache. While it is a good guide of the steps involved in putting together the cache in a manual way, it is no longer THE way we do it. The process has been fully automated in docker, and can be found in `/docker/cache/` for this repo, and this should be now seen as THE method we use. 
 
+We will not be synchronising the docker process and this documentation. 
+
+# Reference: Steps to build the big cache:
 Some variables used:
 ```
 $EDITOR = Your favourite commandline text editor, vim, nano, micro, etc.

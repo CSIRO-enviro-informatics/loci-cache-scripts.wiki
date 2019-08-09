@@ -1,3 +1,11 @@
+# !!! This page is out no longer up to date 
+
+This page is no longer being updated. We will leave it here for reference, but the INSERT queries below are all now implemented in code, so for the 'actual' queries that are used to create the cache you should look at the code.
+
+The queries are now located in the directory `/docker/cache/pre-condition-files`
+
+
+# Historical Content
 ## Inversing basic sfWithin and sfContains
 
 ### sfWithin
